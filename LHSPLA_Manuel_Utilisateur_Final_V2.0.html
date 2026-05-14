@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHSPLA Outil Intégré Web — Manuel Utilisateur</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+:root{
+  --bleu:#1A3C6B;--bleu2:#2E6DB4;--bleu-bg:#EBF3FB;
+  --orange:#C55A11;--vert:#065F46;--vert-bg:#D1FAE5;
+  --rouge:#991B1B;--rouge-bg:#FEE2E2;
+  --jaune:#92400E;--jaune-bg:#FEF3C7;
+  --violet:#5B21B6;--violet-bg:#EDE9FE;
+  --gris:#F5F6F7;--texte:#1C1C1E;--doux:#6B7280;--border:#D1D9E6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Source Sans 3',sans-serif;font-size:15px;line-height:1.75;color:var(--texte);background:#F0F4F8;}
+
+/* COVER */
+.cover{background:linear-gradient(160deg,var(--bleu) 0%,#0d2444 100%);color:white;padding:70px 32px 56px;text-align:center;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(46,109,180,0.22);}
+.cover::after{content:'';position:absolute;bottom:-60px;left:-60px;width:220px;height:220px;border-radius:50%;background:rgba(197,90,17,0.18);}
+.cover-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:18px;}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(30px,7vw,52px);font-weight:900;line-height:1.1;margin-bottom:10px;}
+.cover-sub{font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:28px;font-style:italic;}
+.cover-badge{display:inline-block;background:var(--orange);color:white;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 22px;border-radius:4px;margin-bottom:26px;}
+.cover-desc{font-size:17px;font-weight:600;color:rgba(255,255,255,0.92);max-width:460px;margin:0 auto 36px;line-height:1.5;}
+.cover-meta{border-top:1px solid rgba(255,255,255,0.14);padding-top:22px;font-size:13px;color:rgba(255,255,255,0.55);line-height:2.1;}
+.cover-meta strong{color:rgba(255,255,255,0.9);}
+
+/* TOC */
+.toc{background:white;margin:24px 16px;border-radius:14px;padding:28px 22px;box-shadow:0 2px 16px rgba(0,0,0,0.07);}
+.toc-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--doux);margin-bottom:18px;font-weight:700;}
+.toc-group{margin-bottom:16px;}
+.toc-group-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--bleu2);font-weight:700;margin-bottom:6px;padding-left:4px;}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #EFF2F7;text-decoration:none;color:var(--texte);font-size:14px;transition:all 0.2s;}
+.toc a:last-child{border-bottom:none;}
+.toc a:hover{color:var(--bleu2);padding-left:8px;}
+.toc-num{background:var(--bleu-bg);color:var(--bleu);font-weight:700;font-size:12px;min-width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* LAYOUT */
+.content{padding:0 16px 60px;}
+.section{background:white;border-radius:14px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,0.06);}
+.section-header{background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu2) 100%);padding:22px 26px;display:flex;align-items:center;gap:16px;}
+.section-num{background:rgba(255,255,255,0.2);color:white;font-weight:700;font-size:14px;min-width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-header h2{color:white;font-size:17px;font-weight:700;letter-spacing:0.3px;}
+.section-body{padding:28px 26px;}
+
+/* TYPOGRAPHY */
+h3{font-size:13px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1.2px;margin:28px 0 14px;padding-bottom:7px;border-bottom:2px solid #FDE8D8;}
+h3:first-child{margin-top:0;}
+h4{font-size:14px;font-weight:700;color:var(--bleu);margin:18px 0 10px;}
+p{margin-bottom:12px;color:var(--texte);font-size:14px;line-height:1.7;}
+p:last-child{margin-bottom:0;}
+
+/* LISTES */
+ul.liste{list-style:none;padding:0;margin:0 0 14px;}
+ul.liste li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #EFF2F7;font-size:14px;line-height:1.6;}
+ul.liste li:last-child{border-bottom:none;}
+ul.liste li::before{content:'▸';color:var(--bleu2);font-size:12px;margin-top:3px;flex-shrink:0;}
+
+/* ÉTAPES */
+.etapes{list-style:none;padding:0;margin:0 0 16px;counter-reset:etape;}
+.etapes li{counter-increment:etape;display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #EFF2F7;font-size:14px;align-items:flex-start;}
+.etapes li:last-child{border-bottom:none;}
+.etapes li::before{content:counter(etape);background:var(--bleu);color:white;font-weight:700;font-size:12px;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.etapes li strong{color:var(--bleu);}
+
+/* TABLEAUX */
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px;}
+thead tr{background:var(--bleu);color:white;}
+thead th{padding:12px 15px;text-align:left;font-weight:600;font-size:12px;letter-spacing:0.5px;}
+tbody tr:nth-child(even){background:var(--gris);}
+tbody tr:nth-child(odd){background:white;}
+tbody td{padding:11px 15px;vertical-align:top;color:var(--texte);border-bottom:1px solid var(--border);font-size:13px;}
+tbody tr:last-child td{border-bottom:none;}
+.td-label{font-weight:700;color:var(--bleu);background:var(--bleu-bg)!important;white-space:nowrap;}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;}
+.badge-ok{background:var(--vert-bg);color:var(--vert);}
+.badge-warn{background:var(--jaune-bg);color:var(--jaune);}
+.badge-err{background:var(--rouge-bg);color:var(--rouge);}
+.badge-info{background:var(--bleu-bg);color:var(--bleu);}
+.badge-purple{background:var(--violet-bg);color:var(--violet);}
+.badge-gray{background:#F3F4F6;color:#374151;}
+
+/* BOÎTES */
+.box{border-radius:10px;padding:16px 18px;margin:14px 0;font-size:14px;}
+.box-info{background:#EFF6FF;border-left:4px solid var(--bleu2);}
+.box-info .box-titre{font-weight:700;color:var(--bleu);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.box-warn{background:var(--jaune-bg);border-left:4px solid #F59E0B;}
+.box-warn .box-titre{font-weight:700;color:var(--jaune);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.box-ok{background:var(--vert-bg);border-left:4px solid #10B981;}
+.box-ok .box-titre{font-weight:700;color:var(--vert);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.box-err{background:var(--rouge-bg);border-left:4px solid #EF4444;}
+.box-err .box-titre{font-weight:700;color:var(--rouge);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+
+/* WORKFLOW */
+.wf-chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:14px 0;}
+.wf-step{padding:5px 12px;border-radius:20px;font-weight:600;font-size:12px;white-space:nowrap;}
+.wf-arrow{color:var(--doux);font-size:16px;font-weight:300;}
+.wf-gray{background:#F3F4F6;color:#374151;}
+.wf-blue{background:var(--bleu-bg);color:var(--bleu);}
+.wf-orange{background:var(--jaune-bg);color:var(--jaune);}
+.wf-green{background:var(--vert-bg);color:var(--vert);}
+.wf-red{background:var(--rouge-bg);color:var(--rouge);}
+.wf-purple{background:var(--violet-bg);color:var(--violet);}
+
+/* RÔLES CARDS */
+.role-grid{display:grid;gap:14px;margin:14px 0;}
+.role-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.role-card-header{padding:14px 18px;display:flex;align-items:center;gap:12px;background:var(--bleu-bg);}
+.role-icon{width:38px;height:38px;border-radius:10px;background:var(--bleu);color:white;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.role-name{font-weight:700;color:var(--bleu);font-size:14px;}
+.role-code{font-size:11px;color:var(--doux);margin-top:1px;}
+.role-card-body{padding:14px 18px;}
+.role-card-body ul{list-style:none;padding:0;}
+.role-card-body ul li{font-size:13px;padding:5px 0;border-bottom:1px solid #EFF2F7;display:flex;gap:8px;line-height:1.5;}
+.role-card-body ul li:last-child{border-bottom:none;}
+.role-card-body ul li::before{content:'✓';color:#059669;font-weight:700;flex-shrink:0;}
+
+/* MESSAGE SYSTEM */
+.msg-list{display:grid;gap:8px;margin:12px 0;}
+.msg-item{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:8px;font-size:13px;}
+.msg-ok{background:#F0FDF4;border:1px solid #BBF7D0;}
+.msg-err{background:#FFF1F2;border:1px solid #FECDD3;}
+.msg-warn{background:#FFFBEB;border:1px solid #FDE68A;}
+.msg-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.msg-text{flex:1;}
+.msg-label{font-weight:700;font-size:12px;margin-bottom:2px;}
+
+/* VIDEO DEMO */
+.video-demo{margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;}
+.video-demo-label{background:var(--bleu);color:white;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 16px;display:flex;align-items:center;gap:8px;}
+.video-demo-label::before{content:'▶';font-size:10px;opacity:0.8;}
+.video-demo video{display:block;width:100%;max-height:520px;background:#000;}
+
+/* FOOTER */
+.footer{text-align:center;padding:36px 16px;font-size:12px;color:var(--doux);border-top:1px solid var(--border);margin:0 16px;}
+
+@media print{
+  .toc{page-break-after:always;}
+  .section{page-break-inside:avoid;box-shadow:none;border:1px solid var(--border);}
+  @page{margin:2cm;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE DE COUVERTURE
+═══════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-label">Document officiel · Usage interne · LHSPLA NPSP-CI</div>
+  <h1>LHSPLA<br>Outil Intégré Web</h1>
+  <div class="cover-sub">Plateforme de gestion intégrée du projet LHSPLA NPSP-CI · Côte d'Ivoire</div>
+  <div class="cover-badge">Manuel Utilisateur — Version 2.1</div>
+  <div class="cover-desc">Guide complet à l'usage des équipes du projet :<br>saisie, budgets, missions, paiements, administration</div>
+  <div class="cover-meta">
+    <strong>Version :</strong> 2.1 &nbsp;·&nbsp;
+    <strong>Date :</strong> 13 mai 2026 &nbsp;·&nbsp;
+    <strong>Statut :</strong> Pour diffusion<br>
+    <strong>Public :</strong> Tous les utilisateurs de la plateforme LHSPLA Outil Intégré Web
+  </div>
+</div>
+
+<!-- TABLE DES MATIÈRES -->
+<div class="toc">
+  <div class="toc-title">Sommaire</div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Démarrage</div>
+    <a href="#s1"><span class="toc-num">1</span>Présentation de l'application</a>
+    <a href="#s2"><span class="toc-num">2</span>Prérequis et accès</a>
+    <a href="#s3"><span class="toc-num">3</span>Connexion et gestion du compte</a>
+    <a href="#s4"><span class="toc-num">4</span>Rôles et niveaux d'accès</a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Fonctionnalités</div>
+    <a href="#s5"><span class="toc-num">5</span>Outil Intégrés hebdomadaires</a>
+    <a href="#s6"><span class="toc-num">6</span>Gestion des budgets</a>
+    <a href="#s7"><span class="toc-num">7</span>Rappels et pièces justificatives</a>
+    <a href="#s8"><span class="toc-num">8</span>Demandes de mission et ordres de mission</a>
+    <a href="#s9"><span class="toc-num">9</span>Demandes de paiement</a>
+    <a href="#s10"><span class="toc-num">10</span>Tableaux de bord et indicateurs</a>
+    <a href="#s11"><span class="toc-num">11</span>Notifications</a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Administration</div>
+    <a href="#s12"><span class="toc-num">12</span>Administration de la plateforme</a>
+    <a href="#s13"><span class="toc-num">13</span>Messages du système et gestion des erreurs</a>
+    <a href="#s14"><span class="toc-num">14</span>Bonnes pratiques</a>
+    <a href="#s15"><span class="toc-num">15</span>Limitations connues</a>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ════════════ SECTION 1 ════════════ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>Présentation de l'application</h2>
+  </div>
+  <div class="section-body">
+    <h3>Objectif fonctionnel</h3>
+    <p><strong>LHSPLA Outil Intégré Web</strong> est la plateforme de gestion documentaire du projet LHSPLA-TA. Elle centralise et dématérialise l'ensemble des processus opérationnels du projet qui étaient auparavant gérés manuellement via des fichiers Excel.</p>
+
+    <h3>Ce que permet la plateforme</h3>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">📋</div>
+          <div><div class="role-name">Outil Intégrés hebdomadaires</div><div class="role-code">Rapport d'activités des 8 entités du projet</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Saisir et soumettre le rapport hebdomadaire de chaque entité (activités, prévisions, risques)</li>
+          <li>Compiler l'ensemble des Outil Intégrés en un document unique imprimable</li>
+          <li>Recevoir des rappels automatiques en cas de retard de soumission</li>
+        </ul></div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">💰</div>
+          <div><div class="role-name">Gestion des budgets</div><div class="role-code">Circuit de validation à trois niveaux</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Créer et soumettre des budgets de projet (5 types disponibles)</li>
+          <li>Suivre le circuit Finance → TPM → Chief of party</li>
+          <li>Joindre les Termes de Référence (TDR), exporter le budget en PDF</li>
+          <li>Chaque budget reçoit un numéro unique automatique (ex. : A001-FY26)</li>
+        </ul></div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">📂</div>
+          <div><div class="role-name">Rappels et justificatifs</div><div class="role-code">Suivi des pièces justificatives de dépenses</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Créer un rappel de justificatifs sur un budget approuvé</li>
+          <li>Téléverser les pièces justificatives poste par poste</li>
+          <li>Suivre l'état de validation de chaque document par le service Finance</li>
+        </ul></div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">✈️</div>
+          <div><div class="role-name">Missions et ordres de mission</div><div class="role-code">Gestion complète du cycle de mission</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Soumettre une demande de mission avec liste de participants</li>
+          <li>Suivre le circuit TPM → Chief of party → Direction Générale</li>
+          <li>Générer automatiquement la Fiche de Demande de Mission (DM) et l'Ordre de Mission (ODM) au format Word</li>
+          <li>Importer le document signé retourné par la Direction</li>
+        </ul></div>
+      </div>
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">💳</div>
+          <div><div class="role-name">Demandes de paiement</div><div class="role-code">Traçabilité du cycle de paiement</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Soumettre une demande de paiement sur un budget approuvé</li>
+          <li>Suivre la validation Finance et le téléversement de la preuve de paiement par la Trésorerie</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <h3>Les 8 entités du projet</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Code</th><th>Entité</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">CAD</td><td>Chaîne d'Approvisionnement Décentralisée</td></tr>
+          <tr><td class="td-label">CAC</td><td>Chaîne d'Approvisionnement Communautaire</td></tr>
+          <tr><td class="td-label">PMO</td><td>Gestion de Projet</td></tr>
+          <tr><td class="td-label">QAD</td><td>Quantification Achat et Distribution</td></tr>
+          <tr><td class="td-label">SE</td><td>Suivi &amp; Évaluation (MEL)</td></tr>
+          <tr><td class="td-label">SI</td><td>Système d'Information</td></tr>
+          <tr><td class="td-label">FINANCES</td><td>Service Finances</td></tr>
+          <tr><td class="td-label">COM</td><td>Service Communication</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 2 ════════════ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Prérequis et accès</h2>
+  </div>
+  <div class="section-body">
+    <h3>Matériel et environnement requis</h3>
+    <ul class="liste">
+      <li><strong>Navigateur web :</strong> Google Chrome, Mozilla Firefox, Microsoft Edge (versions récentes recommandées)</li>
+      <li><strong>Connexion Internet :</strong> requise — la plateforme est une application en ligne</li>
+      <li><strong>Résolution d'écran :</strong> minimum 1024 × 768 pixels (optimisé pour écran 13" et plus)</li>
+      <li><strong>Compte utilisateur :</strong> créé préalablement par un Administrateur Système ou Super Administrateur</li>
+    </ul>
+
+    <h3>Obtenir un compte</h3>
+    <p>Les comptes sont créés par l'Administrateur Système. Contactez-le en lui fournissant votre nom complet, votre adresse email professionnelle et votre entité de rattachement. Il vous communiquera vos identifiants de connexion initiaux.</p>
+
+    <div class="box box-warn">
+      <div class="box-titre">Important</div>
+      Vous devez changer votre mot de passe dès votre première connexion. Les identifiants initiaux sont temporaires.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 3 ════════════ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>Connexion et gestion du compte</h2>
+  </div>
+  <div class="section-body">
+    <div class="video-demo">
+      <div class="video-demo-label">Démonstration — Connexion et gestion du compte</div>
+      <video controls preload="metadata">
+        <source src="Section%203.webm" type="video/webm">
+      </video>
+    </div>
+
+    <h3>Se connecter à la plateforme</h3>
+    <ol class="etapes">
+      <li>Ouvrez votre navigateur et accédez à l'adresse de la plateforme LHSPLA Outil Intégré Web.</li>
+      <li>La page de connexion s'affiche. Saisissez votre <strong>adresse email professionnelle</strong> dans le premier champ.</li>
+      <li>Saisissez votre <strong>mot de passe</strong> dans le second champ.</li>
+      <li>Cliquez sur <strong>« Se connecter »</strong>.</li>
+      <li><strong>Résultat :</strong> vous êtes redirigé vers la page d'accueil de la plateforme, adaptée à votre profil.</li>
+    </ol>
+
+    <div class="box box-err">
+      <div class="box-titre">En cas d'échec de connexion</div>
+      Le système affiche un message d'erreur si l'email ou le mot de passe est incorrect, ou si votre compte a été désactivé. Vérifiez votre saisie. En cas de compte désactivé, contactez l'Administrateur Système.
+    </div>
+
+    <h3>Se déconnecter</h3>
+    <ol class="etapes">
+      <li>Cliquez sur votre nom ou avatar en haut à droite de l'écran.</li>
+      <li>Sélectionnez <strong>« Se déconnecter »</strong> dans le menu déroulant.</li>
+      <li><strong>Résultat :</strong> votre session est fermée et vous êtes redirigé vers la page de connexion.</li>
+    </ol>
+
+    <div class="box box-warn">
+      <div class="box-titre">Sécurité de la session</div>
+      Votre session reste active pendant 15 minutes d'inactivité. Au-delà, vous devrez vous reconnecter. Ne laissez jamais votre session ouverte sur un ordinateur partagé.
+    </div>
+
+    <h3>Modifier son mot de passe</h3>
+    <ol class="etapes">
+      <li>Cliquez sur votre nom en haut à droite, puis sur <strong>« Mon profil »</strong>.</li>
+      <li>Repérez la section de changement de mot de passe.</li>
+      <li>Saisissez votre <strong>mot de passe actuel</strong>.</li>
+      <li>Saisissez votre <strong>nouveau mot de passe</strong> (8 caractères minimum).</li>
+      <li>Confirmez le nouveau mot de passe et cliquez sur <strong>« Enregistrer »</strong>.</li>
+      <li><strong>Résultat :</strong> le système confirme la modification. Votre nouveau mot de passe est actif immédiatement.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 4 ════════════ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>Rôles et niveaux d'accès</h2>
+  </div>
+  <div class="section-body">
+    <p>La plateforme fonctionne avec 8 profils utilisateurs distincts. Chaque profil dispose d'un accès adapté à ses responsabilités. Un même utilisateur peut cumuler plusieurs profils si nécessaire.</p>
+
+    <div class="role-grid">
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">👑</div>
+          <div><div class="role-name">Super Administrateur</div><div class="role-code">Accès complet à toute la plateforme</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Accès à toutes les fonctionnalités sans restriction</li>
+          <li>Ce profil est réservé — il ne peut pas être créé depuis l'interface</li>
+          <li>Peut attribuer le profil Super Administrateur à un autre utilisateur</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">🔧</div>
+          <div><div class="role-name">Administrateur Système</div><div class="role-code">Gestion des utilisateurs et de la configuration</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Créer, modifier et désactiver des comptes utilisateurs</li>
+          <li>Créer et gérer les semaines de l'Outil Intégré</li>
+          <li>Configurer les références d'activités, catégories de risques et fonds</li>
+          <li>Gérer le personnel terrain</li>
+          <li>Rouvrir une soumission de l'Outil Intégré</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">💼</div>
+          <div><div class="role-name">Administrateur Finance</div><div class="role-code">Contrôle financier et validation</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Examiner et valider (ou rejeter) les budgets soumis — étape Finance</li>
+          <li>Valider ou rejeter les demandes de paiement</li>
+          <li>Uploader le modèle Excel de demande de paiement</li>
+          <li>Gérer la grille de coûts et les paramètres financiers (taux, suffixe fiscal)</li>
+          <li>Approuver ou rejeter les pièces justificatives de rappels, clôturer les rappels</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">🔍</div>
+          <div><div class="role-name">Administrateur TPM</div><div class="role-code">Vérification technique des budgets et missions</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Examiner et valider (ou rejeter) les budgets transmis par Finance — étape TPM</li>
+          <li>Approuver ou rejeter les demandes de mission — étape TPM</li>
+          <li>Consulter le tableau de bord des missions</li>
+          <li>Accéder en lecture à tous les budgets et missions</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">⭐</div>
+          <div><div class="role-name">Chief of party (COP)</div><div class="role-code">Approbation finale</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Valider ou rejeter les budgets — étape finale d'approbation</li>
+          <li>Valider ou rejeter les demandes de mission</li>
+          <li>Accéder en lecture à tous les bulletins, budgets et missions</li>
+          <li>Consulter la compilation des rapports hebdomadaires</li>
+          <li>Consulter le tableau de bord des missions</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">📝</div>
+          <div><div class="role-name">Assistant de Direction</div><div class="role-code">Gestion des missions et du personnel</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Générer automatiquement les documents DM et ODM au format Word</li>
+          <li>Enregistrer la validation du Directeur Général pour les missions approuvées</li>
+          <li>Gérer la liste du personnel terrain (ajout, modification)</li>
+          <li>Consulter et mettre à jour le tableau de bord des missions</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">🏦</div>
+          <div><div class="role-name">Chargée de Trésorerie</div><div class="role-code">Suivi des paiements</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Consulter les demandes de paiement validées par Finance</li>
+          <li>Téléverser la preuve de paiement (PDF ou image)</li>
+          <li>Supprimer une preuve de paiement existante</li>
+          <li>Consulter les budgets approuvés en lecture</li>
+        </ul></div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-header">
+          <div class="role-icon">👤</div>
+          <div><div class="role-name">Membre d'Entité</div><div class="role-code">Utilisateur opérationnel</div></div>
+        </div>
+        <div class="role-card-body"><ul>
+          <li>Saisir et soumettre le Outil Intégré hebdomadaire de son entité</li>
+          <li>Créer des budgets et des demandes de mission pour son entité</li>
+          <li>Créer des rappels de justificatifs sur les budgets approuvés de son entité</li>
+          <li>Soumettre des demandes de paiement</li>
+          <li>Consulter ses propres budgets et missions</li>
+        </ul></div>
+      </div>
+
+    </div>
+
+    <div class="box box-info">
+      <div class="box-titre">Raccourcis de circuit selon le profil</div>
+      <ul class="liste" style="margin:0;">
+        <li>Si le <strong>Chief of party</strong> soumet lui-même une demande de mission, celle-ci passe directement à l'état « Approuvé COP » sans passer par les étapes TPM et COP.</li>
+        <li>Si l'<strong>Administrateur TPM</strong> soumet un budget, celui-ci passe directement à l'état « Vérifié TPM » sans passer par le contrôle Finance.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 5 ════════════ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>Bulletins hebdomadaires</h2>
+  </div>
+  <div class="section-body">
+    <div class="video-demo">
+      <div class="video-demo-label">Aperçu — Bulletins hebdomadaires</div>
+      <video controls preload="metadata">
+        <source src="Section_5_preview.webm" type="video/webm">
+      </video>
+    </div>
+
+    <h3>Fonctionnement général</h3>
+    <p>Chaque semaine, l'Administrateur Système crée une "semaine de reporting". Le système crée automatiquement un espace de saisie pour chacune des 8 entités. Les membres de chaque entité saisissent leur rapport, puis le soumettent. Une notification est envoyée à tous les utilisateurs à la création de la semaine.</p>
+
+    <h3>Circuit d'une soumission</h3>
+    <div class="wf-chain">
+      <span class="wf-step wf-gray">Semaine créée</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-orange">Saisie en cours</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-green">Soumis</span>
+    </div>
+    <p style="margin-top:8px;">Un bulletin soumis peut être réouvert par l'Administrateur Système si une correction est nécessaire.</p>
+
+    <h3>Saisir le bulletin de son entité</h3>
+    <ol class="etapes">
+      <li>Dans le menu principal, cliquez sur <strong>« Accueil »</strong> puis sélectionnez votre entité.</li>
+      <li>La page de saisie de la semaine active s'ouvre. Elle comporte 4 sections : A, B, C et D.</li>
+      <li>Cliquez sur une section pour commencer la saisie. Le système verrouille automatiquement la section pendant <strong>15 minutes</strong> — un seul utilisateur peut modifier une section à la fois.</li>
+      <li>Renseignez les champs de chaque section selon le contenu ci-dessous.</li>
+      <li>Cliquez sur <strong>« Enregistrer »</strong> pour sauvegarder vos saisies.</li>
+      <li>Répétez l'opération pour les autres sections.</li>
+    </ol>
+
+    <h3>Contenu des sections</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Section</th><th>Contenu à saisir</th><th>Champs</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-label">A — Identification</td>
+            <td>En-tête du bulletin</td>
+            <td>Responsable de l'entité · Date de soumission</td>
+          </tr>
+          <tr>
+            <td class="td-label">B — Activités réalisées</td>
+            <td>Rapport des activités accomplies pendant la semaine</td>
+            <td>Pour chaque activité : Titre · Objectifs · Lieu · Date de début · Date de fin · Recommandations</td>
+          </tr>
+          <tr>
+            <td class="td-label">C — Activités planifiées</td>
+            <td>Prévisions pour la semaine à venir</td>
+            <td>Titre · Objectifs · Lieu · Date de début · Date de fin prévues · Participation DOS (Oui/Non) · Observations</td>
+          </tr>
+          <tr>
+            <td class="td-label">D — Vigilance / Risques</td>
+            <td>Points de risque identifiés</td>
+            <td><strong>Thème</strong> · <strong>Catégorie</strong> · Description · Niveau de criticité (Critique / Élevé / Modéré / Faible) · Action attendue / Décision souhaitée</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="video-demo">
+      <div class="video-demo-label">Démonstration — Saisie du bulletin hebdomadaire</div>
+      <video controls preload="metadata">
+        <source src="Section_5.webm" type="video/webm">
+      </video>
+    </div>
+
+    <h3>Section D — Saisir un point de vigilance / risque</h3>
+    <p>La Section D utilise deux listes déroulantes <strong>chaînées</strong> : le choix du Thème filtre automatiquement les catégories disponibles.</p>
+    <ol class="etapes">
+      <li>Cliquez sur la liste déroulante <strong>« Thème »</strong> et sélectionnez le thème correspondant au point de vigilance (ex. : Gouvernance, Ressources humaines, Approvisionnement…).</li>
+      <li>La liste déroulante <strong>« Catégorie »</strong> se met à jour automatiquement et n'affiche que les catégories rattachées au thème choisi. Sélectionnez la catégorie précise.</li>
+      <li>Renseignez la <strong>Description</strong> du point, le <strong>Niveau de criticité</strong> (Critique / Élevé / Modéré / Faible) et l'<strong>Action attendue / Décision souhaitée</strong>.</li>
+      <li>Pour ajouter un nouveau point, cliquez sur <strong>« Ajouter un point de vigilance »</strong>. Pour en supprimer un, cliquez sur l'icône corbeille en fin de ligne.</li>
+      <li>Cliquez sur <strong>« Enregistrer »</strong> pour sauvegarder la section.</li>
+    </ol>
+    <div class="box box-info">
+      <div class="box-titre">Comportement de la liste Catégorie</div>
+      Si vous changez le Thème après avoir déjà sélectionné une catégorie, la catégorie est automatiquement réinitialisée. Vous devez resélectionner une catégorie compatible avec le nouveau thème. Si aucun thème n'est sélectionné, toutes les catégories actives sont proposées.
+    </div>
+
+    <h3>Soumettre le bulletin</h3>
+    <ol class="etapes">
+      <li>Vérifiez que toutes les sections souhaitées ont bien été renseignées et enregistrées.</li>
+      <li>Cliquez sur le bouton <strong>« Soumettre »</strong>.</li>
+      <li>Confirmez la soumission dans la fenêtre de confirmation.</li>
+      <li><strong>Résultat :</strong> le bulletin passe en statut « Soumis ». Une notification est envoyée à l'Administrateur Système et au Chief of party. Vous ne pouvez plus modifier le bulletin sauf si l'administrateur le reouvre.</li>
+    </ol>
+
+    <div class="box box-warn">
+      <div class="box-titre">Rappels automatiques</div>
+      Si votre entité n'a pas soumis son bulletin avant le lundi matin, le système vous envoie automatiquement une notification de rappel à 08h00.
+    </div>
+
+    <h3>Consultation et compilation (Administrateurs et COP)</h3>
+    <ol class="etapes">
+      <li>Accédez au menu <strong>« Compilation »</strong>.</li>
+      <li>Sélectionnez la semaine souhaitée.</li>
+      <li>Vous visualisez le rapport compilé de toutes les entités ayant soumis.</li>
+      <li>Pour exporter, utilisez les boutons <strong>« Exporter Excel »</strong> ou <strong>« Imprimer »</strong>.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 6 ════════════ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>Gestion des budgets</h2>
+  </div>
+  <div class="section-body">
+    <div class="video-demo">
+      <div class="video-demo-label">Démonstration — Gestion des budgets</div>
+      <video controls preload="metadata">
+        <source src="Section_6.webm" type="video/webm">
+      </video>
+    </div>
+
+    <h3>Circuit d'approbation</h3>
+    <div class="wf-chain">
+      <span class="wf-step wf-gray">Brouillon</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-orange">Soumis</span>
+      <span class="wf-arrow">→ Finance</span>
+      <span class="wf-step wf-blue">Contrôlé Finance</span>
+      <span class="wf-arrow">→ TPM</span>
+      <span class="wf-step wf-purple">Vérifié TPM</span>
+      <span class="wf-arrow">→ COP</span>
+      <span class="wf-step wf-green">Approuvé</span>
+    </div>
+
+    <div class="box box-info">
+      <div class="box-titre">Règle importante sur les rejets</div>
+      <ul class="liste" style="margin:0;">
+        <li>Si la <strong>Finance</strong> ou le <strong>TPM</strong> rejette un budget, celui-ci revient en état <strong>Brouillon</strong> — l'entité peut le corriger et le soumettre à nouveau.</li>
+        <li>Si le <strong>Chief of party</strong> rejette un budget, le rejet est définitif (statut « Rejeté »).</li>
+      </ul>
+    </div>
+
+    <h3>Types de budget disponibles</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Objet</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Atelier</td><td>Organisation d'ateliers : hôtel, véhicule, perdiems, transport, repas, communication</td></tr>
+          <tr><td class="td-label">Achat de fournitures</td><td>Acquisition de fournitures de bureau (kits)</td></tr>
+          <tr><td class="td-label">Mission terrain</td><td>Missions de terrain et primes d'inventaire</td></tr>
+          <tr><td class="td-label">Appuis financiers</td><td>Appuis financiers directs</td></tr>
+          <tr><td class="td-label">Contractualisation</td><td>Montant de contrat et frais de transfert associés</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Créer un nouveau budget</h3>
+    <ol class="etapes">
+      <li>Dans le menu, cliquez sur <strong>« Budgets »</strong> puis sur le bouton <strong>« Nouveau budget »</strong>.</li>
+      <li>Sélectionnez le <strong>type de budget</strong> parmi les 5 options disponibles. Ce choix est définitif.</li>
+      <li>Choisissez la <strong>référence d'activité</strong> dans la liste déroulante.</li>
+      <li>Sélectionnez le <strong>fonds de financement</strong>.</li>
+      <li>Cliquez sur <strong>« Créer »</strong>. Un numéro de budget est automatiquement attribué (ex. : A001-FY26).</li>
+      <li>Renseignez le tableau budgétaire : pour chaque poste, saisissez la désignation, le coût unitaire, la quantité et la fréquence. Le montant est calculé automatiquement.</li>
+      <li>Pour ajouter un poste personnalisé, cliquez sur <strong>« + Ajouter une ligne »</strong>. Pour masquer une ligne non utilisée, cliquez sur l'icône de masquage.</li>
+      <li>Cliquez sur <strong>« Enregistrer »</strong> pour sauvegarder en brouillon.</li>
+    </ol>
+
+    <h3>Joindre les Termes de Référence (TDR)</h3>
+    <p>Les TDR sont <strong>obligatoires</strong> pour soumettre un budget. Sans TDR joint, la soumission est bloquée.</p>
+    <ol class="etapes">
+      <li>Dans la fiche budget, repérez la section <strong>« Termes de Référence »</strong>.</li>
+      <li>Cliquez sur <strong>« Téléverser le TDR »</strong>.</li>
+      <li>Sélectionnez votre fichier (format PDF ou Word accepté).</li>
+      <li><strong>Résultat :</strong> le TDR est joint au budget. Un bouton « Télécharger le TDR » apparaît.</li>
+    </ol>
+
+    <h3>Soumettre un budget</h3>
+    <ol class="etapes">
+      <li>Vérifiez que le budget est complet et que le TDR est joint.</li>
+      <li>Cliquez sur <strong>« Soumettre pour approbation »</strong>.</li>
+      <li>Confirmez l'action. <strong>Résultat :</strong> le budget passe en statut « Soumis » et une notification est envoyée au service Finance.</li>
+    </ol>
+
+    <h3>Exporter un budget en PDF</h3>
+    <p>L'export PDF est disponible uniquement sur les budgets en statut <strong>Approuvé</strong>.</p>
+    <ol class="etapes">
+      <li>Ouvrez la fiche du budget approuvé.</li>
+      <li>Cliquez sur <strong>« Exporter PDF »</strong>.</li>
+      <li><strong>Résultat :</strong> un fichier PDF au format A4 paysage est téléchargé, incluant les logos du projet et le tableau complet avec totaux en FCFA et USD.</li>
+    </ol>
+
+    <h3>Contrôle Finance (Administrateur Finance)</h3>
+    <ol class="etapes">
+      <li>Dans la liste des budgets, cliquez sur <strong>« Contrôler »</strong> à côté d'un budget en statut « Soumis ».</li>
+      <li>Examinez le budget en détail.</li>
+      <li>Pour valider : cliquez sur <strong>« Valider — transmettre au TPM »</strong>. Le budget passe en « Contrôlé Finance ».</li>
+      <li>Pour rejeter : cliquez sur <strong>« Rejeter »</strong>, saisissez le motif du rejet (obligatoire), confirmez. Le budget revient en brouillon chez l'entité.</li>
+    </ol>
+
+    <h3>Vérification TPM (Administrateur TPM)</h3>
+    <ol class="etapes">
+      <li>Dans la liste des budgets, cliquez sur <strong>« Vérifier »</strong> à côté d'un budget en statut « Contrôlé Finance ».</li>
+      <li>Examinez le budget.</li>
+      <li>Pour valider : cliquez sur <strong>« Valider — transmettre au COP »</strong>. Le budget passe en « Vérifié TPM ».</li>
+      <li>Pour rejeter : cliquez sur <strong>« Rejeter »</strong>, saisissez le motif, confirmez. Le budget revient en brouillon.</li>
+    </ol>
+
+    <h3>Approbation COP (Chief of party)</h3>
+    <ol class="etapes">
+      <li>Dans la liste des budgets, cliquez sur <strong>« Valider »</strong> à côté d'un budget en statut « Vérifié TPM ».</li>
+      <li>Examinez le budget.</li>
+      <li>Pour approuver : cliquez sur <strong>« Approuver définitivement »</strong>. Le budget passe en statut « Approuvé ».</li>
+      <li>Pour rejeter : cliquez sur <strong>« Rejeter »</strong>, saisissez le motif. Le budget passe en statut « Rejeté » (définitif).</li>
+    </ol>
+
+    <h3>Filtrer et rechercher dans la liste des budgets</h3>
+    <ul class="liste">
+      <li>Filtrer par <strong>type</strong>, <strong>statut</strong> ou <strong>fonds de financement</strong></li>
+      <li>Filtrer par <strong>mois de création</strong> ou par <strong>date exacte</strong></li>
+      <li>Filtrer par <strong>entité</strong> (disponible pour les Administrateurs Finance, TPM et la Chargée de Trésorerie)</li>
+      <li>Rechercher par <strong>numéro de budget</strong> (ex. : A001-FY26)</li>
+      <li>Raccourci <strong>« Budgets à contrôler »</strong> (Administrateur Finance) : affiche uniquement les budgets en attente</li>
+    </ul>
+
+    <h3>Badges sur les fiches budgets</h3>
+    <p>Chaque fiche budget affiche des badges d'état rapide visibles en liste et en détail :</p>
+    <ul class="liste">
+      <li><span class="badge badge-ok">Entièrement payé</span> — le montant total des preuves de paiement atteint ou dépasse le montant effectif du budget (budget soldé intégralement)</li>
+      <li><span class="badge badge-warn">Rappel ouvert</span> — au moins un rappel de justificatifs est en cours sur ce budget</li>
+      <li><span class="badge badge-purple">Mémo lié</span> — au moins un mémo budgétaire est rattaché à ce budget</li>
+      <li>Le montant payé total et le reste à payer sont également affichés sur chaque fiche de budget approuvé.</li>
+    </ul>
+
+    <h3>MEMOs budgétaires</h3>
+    <p>Un MEMO budgétaire est un avenant au budget approuvé qui permet de modifier le montant sans créer un nouveau budget. La fonctionnalité MEMO doit être activée par le Super Administrateur depuis les Paramètres.</p>
+
+    <h4>Types de MEMO</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Effet sur le budget</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Rallonge</td><td>Augmente le montant effectif du budget approuvé</td></tr>
+          <tr><td class="td-label">Réduction</td><td>Diminue le montant effectif du budget approuvé</td></tr>
+          <tr><td class="td-label">Sans incidence financière</td><td>Modifie des conditions sans toucher au montant (ex. : changement de lieu, de dates)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Créer un MEMO sur un budget approuvé</h4>
+    <ol class="etapes">
+      <li>Ouvrez la fiche du budget approuvé concerné.</li>
+      <li>Accédez à l'onglet <strong>« MEMOs »</strong>.</li>
+      <li>Cliquez sur <strong>« Nouveau MEMO »</strong>.</li>
+      <li>Sélectionnez le type (Rallonge / Réduction / Sans incidence), saisissez le montant (si applicable) et la justification.</li>
+      <li>Cliquez sur <strong>« Enregistrer »</strong>. <strong>Résultat :</strong> le MEMO est créé. L'Administrateur Finance et la Chargée de Trésorerie sont notifiés. Le montant effectif du budget est mis à jour.</li>
+    </ol>
+
+    <div class="box box-info">
+      <div class="box-titre">Montant effectif du budget</div>
+      Le <strong>montant effectif</strong> (ou « budget ajusté ») d'un budget approuvé est calculé comme suit :<br>
+      <strong>Montant initial approuvé + Rallonges MEMO − Réductions MEMO</strong><br>
+      C'est ce montant ajusté qui est utilisé dans les tableaux de bord financiers pour calculer le restant à payer et les taux d'avancement.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 7 ════════════ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>Rappels et pièces justificatives</h2>
+  </div>
+  <div class="section-body">
+    <div class="video-demo">
+      <div class="video-demo-label">Démonstration — Rappels et pièces justificatives</div>
+      <video controls preload="metadata">
+        <source src="Section_7.webm" type="video/webm">
+      </video>
+    </div>
+
+    <h3>Présentation</h3>
+    <p>Une fois un budget approuvé, l'entité doit fournir les pièces justificatives des dépenses effectuées. Le module de rappels permet de téléverser ces documents poste par poste, et au service Finance de les valider un par un.</p>
+
+    <h3>États d'un rappel</h3>
+    <div class="wf-chain">
+      <span class="wf-step wf-orange">Ouvert</span>
+      <span class="wf-arrow">→ toutes pièces approuvées</span>
+      <span class="wf-step wf-green">Clôturé</span>
+    </div>
+    <div class="wf-chain">
+      <span class="wf-step wf-orange">Ouvert</span>
+      <span class="wf-arrow">→ Finance rejette</span>
+      <span class="wf-step wf-red">Rejeté</span>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="wf-step wf-orange">Ouvert</span>
+      <span class="wf-arrow">→ Annulé par l'initiateur</span>
+      <span class="wf-step wf-gray">Annulé</span>
+    </div>
+
+    <h3>Créer un rappel</h3>
+    <ol class="etapes">
+      <li>Ouvrez la fiche du budget approuvé concerné.</li>
+      <li>Accédez à l'onglet <strong>« Rappels »</strong>.</li>
+      <li>Cliquez sur <strong>« Créer un rappel »</strong>.</li>
+      <li>Saisissez le <strong>motif du rappel</strong> dans le champ texte (obligatoire).</li>
+      <li>Cliquez sur <strong>« Créer »</strong>. <strong>Résultat :</strong> le rappel est créé en statut « Ouvert » et une notification est envoyée au service Finance.</li>
+    </ol>
+
+    <h3>Joindre des pièces justificatives</h3>
+    <ol class="etapes">
+      <li>Dans le rappel ouvert, repérez la liste des postes budgétaires.</li>
+      <li>Pour chaque poste, cliquez sur <strong>« Joindre un document »</strong>.</li>
+      <li>Sélectionnez le poste budgétaire concerné (ou « Autre poste »).</li>
+      <li>Ajoutez une description (optionnelle) et sélectionnez votre fichier.</li>
+      <li>Formats acceptés : PDF, Excel, image (PNG, JPG), ZIP. Taille maximale : <strong>10 Mo</strong>.</li>
+      <li>Cliquez sur <strong>« Envoyer »</strong>. <strong>Résultat :</strong> le document apparaît avec le statut « En attente ».</li>
+    </ol>
+    <div class="box box-info">
+      <div class="box-titre">Droit d'ajout étendu à Finance</div>
+      L'<strong>Administrateur Finance</strong> et le <strong>Super Administrateur</strong> peuvent également téléverser des pièces justificatives sur un rappel ouvert, quelle que soit l'entité initiatrice du rappel. Ce droit s'ajoute à celui de l'entité initiatrice.
+    </div>
+
+    <h3>Revue des pièces (Administrateur Finance)</h3>
+    <ol class="etapes">
+      <li>Ouvrez le rappel depuis la liste <strong>« Rappels »</strong> ou depuis la fiche du budget.</li>
+      <li>Pour chaque document, vous disposez de deux actions :
+        <br>— <strong>Approuver</strong> : le document est accepté (statut « Approuvé »)
+        <br>— <strong>Rejeter</strong> : saisissez un motif de rejet et confirmez (statut « Rejeté »)
+      </li>
+      <li>Vous pouvez également annuler une décision en cliquant sur « Annuler la revue ».</li>
+    </ol>
+
+    <h3>Clôturer un rappel (Administrateur Finance)</h3>
+    <p>La clôture n'est possible que si <strong>tous les postes requis</strong> comportent au moins un document approuvé.</p>
+    <ol class="etapes">
+      <li>Dans le rappel, vérifiez que tous les postes requis sont couverts (indicateur de couverture visible).</li>
+      <li>Cliquez sur <strong>« Clôturer »</strong> et confirmez.</li>
+      <li><strong>Résultat :</strong> le rappel passe en statut « Clôturé ». Une notification est envoyée à l'entité.</li>
+    </ol>
+
+    <h3>Annuler un rappel (initiateur)</h3>
+    <p>L'annulation n'est possible que si aucun document n'a encore été examiné par Finance (tous en statut « En attente »).</p>
+
+    <h3>Journal d'audit</h3>
+    <p>Chaque rappel dispose d'un <strong>journal d'audit</strong> complet consultable depuis la fiche : toutes les actions (création, ajout de document, approbation, rejet, clôture, etc.) sont enregistrées avec l'auteur et l'horodatage.</p>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 8 ════════════ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2>Demandes de mission et ordres de mission</h2>
+  </div>
+  <div class="section-body">
+    <div class="video-demo">
+      <div class="video-demo-label">Démonstration — Demandes de mission et ordres de mission</div>
+      <video controls preload="metadata">
+        <source src="Section_8.webm" type="video/webm">
+      </video>
+    </div>
+
+    <h3>Circuit complet d'une mission</h3>
+    <div class="wf-chain">
+      <span class="wf-step wf-gray">Brouillon</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-purple">En attente TPM</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-orange">En attente COP</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-green">Approuvé COP</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-orange">En attente DG</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-purple">En cours</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step wf-green">Terminée</span>
+    </div>
+
+    <h3>Créer une demande de mission</h3>
+    <ol class="etapes">
+      <li>Dans le menu, cliquez sur <strong>« Missions »</strong> puis sur <strong>« Nouvelle demande »</strong>.</li>
+      <li>Renseignez l'<strong>objet de la mission</strong> (sélection dans la liste des références ou saisie libre).</li>
+      <li>Indiquez le <strong>lieu de la mission</strong>.</li>
+      <li>Sélectionnez les dates : <strong>Date de départ</strong>, <strong>Date de retour</strong>, <strong>Date de reprise de service</strong>.</li>
+      <li>Choisissez le <strong>fonds de financement</strong>.</li>
+      <li>Sélectionnez les <strong>participants</strong> dans la liste du personnel (sélection multiple).</li>
+      <li>Optionnel : associez un budget approuvé à la mission.</li>
+      <li>Cliquez sur <strong>« Enregistrer »</strong>. La demande est sauvegardée en brouillon.</li>
+    </ol>
+
+    <h3>Soumettre la demande</h3>
+    <ol class="etapes">
+      <li>Depuis la liste des missions ou la fiche de la mission, cliquez sur <strong>« Soumettre »</strong>.</li>
+      <li>Confirmez l'action.</li>
+      <li><strong>Résultat :</strong> la demande passe en statut « En attente TPM ». L'Administrateur TPM est notifié.</li>
+    </ol>
+
+    <div class="box box-warn">
+      <div class="box-titre">Vérification de chevauchement</div>
+      Lors de la soumission, le système vérifie automatiquement qu'aucun participant n'est déjà engagé dans une autre mission aux mêmes dates. Si un chevauchement est détecté, la soumission est refusée et le message d'erreur précise les participants concernés.
+    </div>
+
+    <h3>Revue TPM (Administrateur TPM)</h3>
+    <ol class="etapes">
+      <li>Ouvrez la demande de mission depuis la liste.</li>
+      <li>Examinez les détails : objet, lieu, dates, participants.</li>
+      <li>Pour approuver : cliquez sur <strong>« Approuver (→ COP) »</strong>. La mission passe en « En attente COP ».</li>
+      <li>Pour rejeter : cliquez sur <strong>« Rejeter »</strong>, saisissez le motif, confirmez. La mission revient en brouillon chez l'initiateur.</li>
+    </ol>
+
+    <h3>Revue COP (Chief of party)</h3>
+    <ol class="etapes">
+      <li>Ouvrez la demande depuis la liste des missions.</li>
+      <li>Pour approuver : cliquez sur <strong>« Approuver »</strong>. La mission passe en « Approuvé COP ».</li>
+      <li>Pour rejeter : cliquez sur <strong>« Rejeter »</strong>, saisissez le motif, confirmez. La mission passe en « Annulée ».</li>
+    </ol>
+
+    <h3>Générer les documents DM et ODM (Assistant de Direction)</h3>
+    <ol class="etapes">
+      <li>Ouvrez la mission en statut « Approuvé COP ».</li>
+      <li>Cliquez sur <strong>« Générer les documents »</strong>.</li>
+      <li><strong>Résultat :</strong> la Fiche de Demande de Mission (DM.docx) et l'Ordre de Mission (ODM.docx) sont générés automatiquement. La mission passe en statut « En attente DG ». Les boutons « Télécharger DM » et « Télécharger ODM » apparaissent.</li>
+    </ol>
+
+    <div class="box box-info">
+      <div class="box-titre">Contenu des documents générés</div>
+      La DM contient : l'objet, le lieu, les dates (au format numérique), la liste des participants avec nom, service et fonction, l'imputation budgétaire.<br>
+      L'ODM contient : les mêmes informations avec les dates en toutes lettres (ex. : LUNDI 17 NOVEMBRE 2025). Le numéro d'ordre est laissé vierge pour complétion physique.
+    </div>
+
+    <h3>Valider par le Directeur Général (Assistant de Direction)</h3>
+    <ol class="etapes">
+      <li>Une fois les documents physiquement signés par le DG, ouvrez la mission en statut « En attente DG ».</li>
+      <li>Cliquez sur <strong>« Validé par le Directeur Général »</strong>.</li>
+      <li><strong>Résultat :</strong> la mission passe en statut « En cours ». L'initiateur est notifié.</li>
+    </ol>
+
+    <h3>Importer le document signé</h3>
+    <ol class="etapes">
+      <li>Depuis la fiche mission (statuts : En attente DG, En cours ou Terminée), repérez la section <strong>« Document signé »</strong>.</li>
+      <li>Cliquez sur <strong>« Importer »</strong>.</li>
+      <li>Sélectionnez le fichier (PDF, JPEG ou PNG, max 20 Mo).</li>
+      <li><strong>Résultat :</strong> le document signé est joint à la mission. Un bouton « Voir document signé » apparaît pour tous les utilisateurs ayant accès à la mission.</li>
+    </ol>
+
+    <h3>Complétion automatique des missions</h3>
+    <p>Chaque jour à 06h00, le système vérifie automatiquement les missions « En cours » dont la date de retour est dépassée. Elles passent automatiquement en statut « Terminée » et l'Assistant de Direction est notifié.</p>
+
+    <h3>Numéro d'ordre de mission (N° OM)</h3>
+    <p>L'Assistant de Direction et le Super Administrateur peuvent renseigner manuellement le <strong>numéro d'ordre de mission</strong> sur chaque mission depuis le tableau de bord missions. Ce champ est laissé libre pour correspondre au numéro attribué physiquement par la Direction Générale.</p>
+
+    <h3>Tableau de bord des missions</h3>
+    <p>Accessible depuis le menu <strong>« Tableaux de bord »</strong> → <strong>« Tableau de bord missions »</strong>. Disponible pour l'Administrateur TPM, le Chief of party, l'Assistant de Direction et le Super Administrateur.</p>
+    <ul class="liste">
+      <li>Vue synthétique avec une ligne par participant de mission (objet, lieu, dates, statut, fonds)</li>
+      <li><strong>Pagination :</strong> 10 / 25 / 50 / 100 lignes par page (défaut : 25)</li>
+      <li><strong>Filtres par colonne :</strong> chaque en-tête de colonne contient un champ de saisie pour filtrer instantanément les données (objet, lieu, statut, entité, participant, N° OM…)</li>
+      <li>L'Assistant de Direction peut renseigner le <strong>N° OM</strong> et des <strong>observations</strong> pour chaque mission directement depuis le tableau</li>
+      <li>Un bouton <strong>« Effacer les filtres »</strong> réinitialise tous les filtres actifs en un clic</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 9 ════════════ -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <h2>Demandes de paiement</h2>
+  </div>
+  <div class="section-body">
+    <h3>Circuit de traitement</h3>
+    <div class="wf-chain">
+      <span class="wf-step wf-orange">En attente validation</span>
+      <span class="wf-arrow">→ Finance valide</span>
+      <span class="wf-step wf-blue">Validée</span>
+      <span class="wf-arrow">→ Trésorier uploade preuve</span>
+      <span class="wf-step wf-green">Payée</span>
+    </div>
+    <div class="wf-chain">
+      <span class="wf-step wf-orange">En attente</span>
+      <span class="wf-arrow">→ Finance rejette</span>
+      <span class="wf-step wf-red">Rejetée</span>
+      <span class="wf-arrow">→ Nouvel envoi écrase</span>
+      <span class="wf-step wf-orange">En attente (nouvelle)</span>
+    </div>
+
+    <h3>Télécharger le modèle de demande</h3>
+    <ol class="etapes">
+      <li>Depuis la fiche du budget approuvé, accédez à l'onglet <strong>« Demandes de paiement »</strong>.</li>
+      <li>Cliquez sur <strong>« Télécharger le modèle »</strong>.</li>
+      <li><strong>Résultat :</strong> le modèle Excel fourni par le service Finance est téléchargé sur votre ordinateur.</li>
+    </ol>
+
+    <h3>Soumettre une demande de paiement (Membre d'Entité)</h3>
+    <ol class="etapes">
+      <li>Remplissez le modèle Excel téléchargé avec les informations de paiement.</li>
+      <li>Depuis la fiche budget approuvé, onglet <strong>« Demandes de paiement »</strong>, cliquez sur <strong>« Déposer une demande »</strong>.</li>
+      <li>Sélectionnez votre fichier Excel complété.</li>
+      <li>Cliquez sur <strong>« Envoyer »</strong>. <strong>Résultat :</strong> la demande est déposée. Finance et la Trésorerie sont notifiées.</li>
+    </ol>
+
+    <div class="box box-info">
+      <div class="box-titre">Plusieurs demandes possibles</div>
+      Vous pouvez déposer plusieurs demandes de paiement sur un même budget. Chaque demande suit son propre circuit indépendamment des autres.
+    </div>
+    <div class="box box-warn">
+      <div class="box-titre">Blocage si budget entièrement soldé</div>
+      Si le montant total des preuves de paiement déjà enregistrées a atteint le montant effectif du budget, le bouton <strong>« Déposer une demande »</strong> disparaît et est remplacé par un message rouge signalant que le budget est entièrement soldé. Aucune nouvelle demande ne peut être créée.
+    </div>
+
+    <h3>Validation / rejet (Administrateur Finance)</h3>
+    <ol class="etapes">
+      <li>Dans la liste des budgets approuvés, ouvrez le budget concerné et accédez à l'onglet <strong>« Demandes de paiement »</strong>.</li>
+      <li>Pour valider : cliquez sur <strong>« Valider »</strong>. La demande passe en statut « Validée ». L'entité est notifiée.</li>
+      <li>Pour rejeter : cliquez sur <strong>« Rejeter »</strong>, saisissez le motif. L'entité peut déposer une nouvelle demande corrigée.</li>
+    </ol>
+
+    <h3>Uploader la preuve de paiement (Chargée de Trésorerie)</h3>
+    <ol class="etapes">
+      <li>Ouvrez la demande de paiement validée.</li>
+      <li>Cliquez sur <strong>« Joindre une preuve de paiement »</strong>.</li>
+      <li>Sélectionnez le fichier (PDF ou image) et saisissez le <strong>montant</strong> correspondant à cette preuve (en FCFA).</li>
+      <li>Cliquez sur <strong>« Envoyer »</strong>. <strong>Résultat :</strong> la demande passe automatiquement en statut « Payée ». Finance et l'entité sont notifiées. Vous pouvez joindre plusieurs preuves sur la même demande.</li>
+    </ol>
+    <div class="box box-info">
+      <div class="box-titre">Montant de la preuve</div>
+      Chaque preuve de paiement porte un <strong>montant</strong> saisi par la Chargée de Trésorerie. Ce montant alimente les indicateurs financiers du tableau de bord Gestion financière (Montant engagé, Montant payé, Restant à payer). La Chargée de Trésorerie peut <strong>supprimer</strong> une preuve si nécessaire.
+    </div>
+    <div class="box box-warn">
+      <div class="box-titre">Blocage si montant excède le budget</div>
+      Le système refuse l'ajout d'une preuve si le montant saisi ferait dépasser le montant effectif du budget (cumul des preuves existantes + nouveau montant &gt; montant effectif). Vérifiez le restant à payer affiché sur la fiche budget avant de saisir le montant.
+    </div>
+
+    <h3>Uploader le modèle Excel (Administrateur Finance)</h3>
+    <ol class="etapes">
+      <li>Accédez aux <strong>Paramètres</strong> → onglet <strong>« Modèle paiement »</strong>.</li>
+      <li>Cliquez sur <strong>« Déposer un modèle »</strong> et sélectionnez votre fichier Excel.</li>
+      <li><strong>Résultat :</strong> le nouveau modèle remplace l'ancien. Il est immédiatement disponible pour toutes les entités.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 10 ════════════ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2>Tableaux de bord et indicateurs</h2>
+  </div>
+  <div class="section-body">
+    <p>Le menu principal propose une entrée <strong>« Tableaux de bord »</strong> donnant accès à quatre tableaux de bord distincts selon le profil de l'utilisateur.</p>
+
+    <h3>1. Tableau de bord Activités</h3>
+    <p>Accessible aux Administrateurs Système, Administrateur Finance, Administrateur TPM, Chief of party et Super Administrateur.</p>
+    <ul class="liste">
+      <li>Filtre <strong>Année fiscale</strong> dynamique (basé sur les semaines existantes en base) permettant de restreindre toutes les données à une année spécifique</li>
+      <li>Vue d'ensemble des soumissions par semaine et heatmap par entité</li>
+      <li>Tendances des taux de soumission des rapports hebdomadaires et des risques (graphiques interactifs — survoler les barres ou points affiche une infobulle détaillée)</li>
+      <li>Tableau des risques critiques en cours avec <strong>pagination</strong> et <strong>filtres par colonne</strong> (entité, semaine, catégorie, description, action attendue)</li>
+      <li>Graphique de comparaison entre entités</li>
+    </ul>
+
+    <h3>2. Tableau de bord KPI — Budgets &amp; Missions</h3>
+    <p>Accessible à tous les utilisateurs connectés. Présente des indicateurs globaux en deux onglets :</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Onglet</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-label">Budgets</td>
+            <td>Nombre de budgets par statut, montants totaux, taux d'approbation — tableau par entité avec colonne <strong>Rappels clôturés</strong>, <strong>pagination</strong> et <strong>filtres par colonne</strong></td>
+          </tr>
+          <tr>
+            <td class="td-label">Missions</td>
+            <td>Statistiques des missions par statut et par personnel — deux tableaux (par entité et par agent) avec <strong>pagination</strong> et <strong>filtres par colonne</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Les graphiques (barres, points) sont <strong>interactifs</strong> : survolez une barre ou un point pour afficher une infobulle présentant les données détaillées de la série.</p>
+
+    <h3>3. Tableau de bord Missions</h3>
+    <p>Accessible à l'Administrateur TPM, au Chief of party, à l'Assistant de Direction et au Super Administrateur. Décrit en détail en <a href="#s8">Section 8</a>.</p>
+
+    <h3>4. Tableau de bord Gestion financière</h3>
+    <p>Accessible au Super Administrateur, à l'Administrateur Système, à l'Administrateur Finance et au Chief of party. Présente une vue consolidée des budgets, MEMOs et paiements.</p>
+
+    <h4>Filtres globaux</h4>
+    <p>En haut du tableau de bord, quatre filtres permettent de restreindre toutes les données affichées : <strong>Entité</strong>, <strong>Type de budget</strong>, <strong>Date de début</strong> et <strong>Date de fin</strong>. Un bouton « Réinitialiser » efface tous les filtres.</p>
+
+    <h4>7 indicateurs KPI globaux</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Montant total créé</td><td>Somme de tous les budgets (tous statuts)</td></tr>
+          <tr><td class="td-label">Montant total approuvé</td><td>Somme des budgets en statut « Approuvé »</td></tr>
+          <tr><td class="td-label">Montant engagé (preuves)</td><td>Somme des montants saisis dans les preuves de paiement</td></tr>
+          <tr><td class="td-label">Montant total payé</td><td>Somme des paiements effectués (preuves de paiement)</td></tr>
+          <tr><td class="td-label">Restant à payer</td><td>Budget ajusté − Montant payé</td></tr>
+          <tr><td class="td-label">MEMOs émis</td><td>Nombre total de MEMOs créés + taux de budgets concernés</td></tr>
+          <tr><td class="td-label">Impact net des MEMOs</td><td>Total rallonges − Total réductions approuvées</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5 onglets d'analyse</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Onglet</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Budgets</td><td>Graphique en barres par entité, tableau détaillé par entité (montant total, approuvé, rallonge, réduction, impact net, budget ajusté, engagé, payé, restant), répartition par type de budget — filtres par colonne et pagination sur le tableau</td></tr>
+          <tr><td class="td-label">MEMOs</td><td>Graphique rallonges vs réductions par entité, tableau MEMOs par entité — filtres par colonne et pagination</td></tr>
+          <tr><td class="td-label">Paiements</td><td>Graphiques répartition des paiements par entité et par type, évolution mensuelle des créations et paiements</td></tr>
+          <tr><td class="td-label">Restant à payer</td><td>Graphique en barres par entité, tableau des budgets avec solde restant + tableau de tous les budgets approuvés — filtres par colonne et pagination</td></tr>
+          <tr><td class="td-label">Taux MEMO</td><td>Graphique du taux d'émission de MEMO par entité, tableau détaillé avec barre de progression — filtres par colonne et pagination</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tableau de bord Entité</h3>
+    <p>Accessible à chaque membre d'entité depuis le menu <strong>« Mon tableau de bord »</strong>. Présente les statistiques propres à son entité, l'historique des soumissions et des graphiques d'activités et de risques. Les graphiques sont <strong>interactifs</strong> : survolez les barres ou points pour afficher les données détaillées.</p>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 11 ════════════ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2>Notifications</h2>
+  </div>
+  <div class="section-body">
+    <h3>Comment accéder aux notifications</h3>
+    <p>Une <strong>icône en forme de cloche</strong> est visible en permanence dans la barre de navigation. Un compteur indique le nombre de notifications non lues. Cliquez sur la cloche pour ouvrir le panneau de notifications.</p>
+
+    <h3>Fonctionnalités du panneau</h3>
+    <ul class="liste">
+      <li>Cliquer sur une notification la marque comme lue</li>
+      <li>Le bouton <strong>« Tout marquer comme lu »</strong> efface le compteur en une seule action</li>
+      <li>Un champ de <strong>recherche</strong> permet de filtrer les notifications par mot-clé</li>
+      <li>Un <strong>signal sonore</strong> retentit à la réception de chaque nouvelle notification</li>
+    </ul>
+
+    <h3>Types de notifications reçues selon le profil</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Événement</th><th>Qui est notifié</th></tr></thead>
+        <tbody>
+          <tr><td>Nouvelle semaine de l'Outil Intégré créée</td><td>Tous les membres d'entité</td></tr>
+          <tr><td>Rappel de soumission (lundi 08h00)</td><td>Entités n'ayant pas encore soumis</td></tr>
+          <tr><td>Outil Intégré soumis par une entité</td><td>Administrateur Système, Chief of party</td></tr>
+          <tr><td>Budget soumis pour approbation</td><td>Administrateur Finance, Administrateur TPM</td></tr>
+          <tr><td>Budget renvoyé en brouillon (rejet Finance ou TPM)</td><td>Entité concernée</td></tr>
+          <tr><td>Budget approuvé par le Chief of party</td><td>Entité concernée</td></tr>
+          <tr><td>Budget rejeté définitivement</td><td>Entité concernée</td></tr>
+          <tr><td>Rappel de justificatifs créé</td><td>Administrateur Finance</td></tr>
+          <tr><td>Document approuvé ou rejeté dans un rappel</td><td>Entité concernée</td></tr>
+          <tr><td>Rappel clôturé ou rejeté</td><td>Entité concernée</td></tr>
+          <tr><td>Mission soumise</td><td>Administrateur TPM</td></tr>
+          <tr><td>Mission approuvée par TPM</td><td>Chief of party</td></tr>
+          <tr><td>Mission rejetée par TPM</td><td>Initiateur de la mission</td></tr>
+          <tr><td>Mission approuvée par COP</td><td>Assistant de Direction</td></tr>
+          <tr><td>Mission rejetée par COP</td><td>Initiateur + Assistant de Direction</td></tr>
+          <tr><td>Documents DM/ODM générés</td><td>Initiateur + Assistant de Direction</td></tr>
+          <tr><td>Mission validée par le DG</td><td>Initiateur de la mission</td></tr>
+          <tr><td>Mission terminée automatiquement</td><td>Assistant de Direction</td></tr>
+          <tr><td>Demande de paiement déposée</td><td>Administrateur Finance, Chargée de Trésorerie</td></tr>
+          <tr><td>Demande de paiement validée</td><td>Entité concernée</td></tr>
+          <tr><td>Demande de paiement rejetée</td><td>Entité concernée</td></tr>
+          <tr><td>Paiement effectué (preuve jointe)</td><td>Administrateur Finance, entité concernée</td></tr>
+          <tr><td>MEMO budgétaire créé</td><td>Administrateur Finance, Chargée de Trésorerie</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 12 ════════════ -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <h2>Administration de la plateforme</h2>
+  </div>
+  <div class="section-body">
+    <p>Cette section est réservée aux profils Administrateur Système, Administrateur Finance et Super Administrateur.</p>
+
+    <h3>Gestion des utilisateurs</h3>
+    <ol class="etapes">
+      <li>Accédez au menu <strong>« Administration »</strong> → <strong>« Utilisateurs »</strong>.</li>
+      <li>Pour créer un utilisateur : cliquez sur <strong>« Nouvel utilisateur »</strong>, renseignez le formulaire (prénom, nom, email, téléphone, profil(s), entité si applicable, mot de passe initial).</li>
+      <li>Pour modifier : cliquez sur l'icône de modification à côté de l'utilisateur.</li>
+      <li>Pour désactiver / réactiver : cliquez sur le bouton de bascule et confirmez.</li>
+      <li>Pour désigner le responsable d'une entité : cliquez sur l'étoile ★ à côté du membre d'entité concerné.</li>
+    </ol>
+
+    <h3>Gestion des semaines de l'Outil Intégré</h3>
+    <ol class="etapes">
+      <li>Accédez à <strong>« Administration »</strong> → <strong>« Semaines »</strong>.</li>
+      <li>Pour créer une semaine : cliquez sur <strong>« Nouvelle semaine »</strong>, renseignez la référence, la date de début et la date de fin, puis confirmez. Le système crée automatiquement les 8 espaces de saisie.</li>
+      <li>Pour fermer une semaine : cliquez sur <strong>« Fermer »</strong>. Pour la réouvrir : cliquez sur <strong>« Réouvrir »</strong>.</li>
+    </ol>
+
+    <h3>Paramètres système</h3>
+    <p>Accédez à <strong>« Administration »</strong> → <strong>« Paramètres »</strong>. Six onglets sont disponibles :</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Onglet</th><th>Contenu</th><th>Profil requis</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Configuration</td><td>Taux de change FCFA/USD, TVA, TDT, frais de transfert, suffixe de l'année fiscale (ex. : FY2026) · <strong>Activation des MEMOs budgétaires</strong> (Super Administrateur uniquement)</td><td>Admin Finance / Super Admin</td></tr>
+          <tr><td class="td-label">Références activités</td><td>Ajout, modification, désactivation et <strong>import Excel</strong> des références d'activités par entité</td><td>Admin Système / Super Admin</td></tr>
+          <tr><td class="td-label">Thèmes de risques</td><td>Gestion des thèmes de risques et <strong>import Excel combiné</strong> Thèmes + Catégories</td><td>Admin Système / Super Admin</td></tr>
+          <tr><td class="td-label">Catégories de risques</td><td>Gestion des catégories de risques, chacune rattachée à un thème ; filtre par thème disponible</td><td>Admin Système / Super Admin</td></tr>
+          <tr><td class="td-label">Fonds financement</td><td>Gestion des fonds de financement (nom, code, ordre)</td><td>Admin Système / Super Admin</td></tr>
+          <tr><td class="td-label">Modèle paiement</td><td>Dépôt et téléchargement du modèle Excel de demande de paiement</td><td>Admin Finance / Super Admin</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Filtres et pagination dans les tables de paramètres</h3>
+    <p>Chaque table de paramètres (Références activités, Thèmes, Catégories, Fonds) dispose de filtres directement intégrés dans l'en-tête du tableau et d'une barre de pagination en bas.</p>
+    <ul class="liste">
+      <li><strong>Filtres par colonne :</strong> une ligne de champs de saisie apparaît sous les intitulés de colonnes. Saisissez du texte dans un champ pour filtrer instantanément les lignes. Un menu déroulant permet de filtrer par statut (Actif / Inactif / Tous).</li>
+      <li><strong>Filtre Thème / Entité :</strong> les colonnes de type liste (Entité, Thème) proposent un menu déroulant à la place d'un champ texte.</li>
+      <li><strong>Effacer les filtres :</strong> le bouton orange <em>« Effacer filtres »</em> apparaît dans la barre d'outils dès qu'un filtre est actif. Cliquez dessus pour réinitialiser tous les critères du tableau.</li>
+      <li><strong>Compteur de résultats :</strong> la barre d'outils affiche en permanence le nombre de lignes correspondant aux filtres actifs (ex. : <em>12 / 45 référence(s)</em>).</li>
+      <li><strong>Pagination :</strong> utilisez les boutons <em>« ‹ »</em> et <em>« › »</em> pour naviguer entre les pages. Le sélecteur <em>« 10 / page »</em> (ou 25 / 50) à droite ajuste le nombre de lignes affichées par page.</li>
+    </ul>
+
+    <h3>Import Excel — Références activités</h3>
+    <p>Dans l'onglet <strong>« Références activités »</strong>, le bouton vert <strong>« Importer Excel »</strong> permet de charger en masse les références depuis un fichier Excel.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Colonne attendue dans Excel</th><th>Obligatoire</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">entité</td><td><span class="badge badge-err">Oui</span></td><td>Code de l'entité (ex. : AMS, SPS, ARCC…)</td></tr>
+          <tr><td class="td-label">OS</td><td><span class="badge badge-gray">Non</span></td><td>Objectif spécifique (ex. : OS 4)</td></tr>
+          <tr><td class="td-label">OO</td><td><span class="badge badge-gray">Non</span></td><td>Objectif opérationnel (ex. : OO 4.2)</td></tr>
+          <tr><td class="td-label">code activité</td><td><span class="badge badge-gray">Non</span></td><td>Code de l'activité (ex. : 4.2.3)</td></tr>
+          <tr><td class="td-label">id tâche</td><td><span class="badge badge-gray">Non</span></td><td>Identifiant de la tâche (ex. : 4.2.3.1)</td></tr>
+          <tr><td class="td-label">titre activité</td><td><span class="badge badge-err">Oui</span></td><td>Intitulé complet de l'activité</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="etapes">
+      <li>Préparez votre fichier Excel (.xlsx ou .xls) avec les colonnes ci-dessus en première ligne (les accents et espaces dans les intitulés sont pris en charge).</li>
+      <li>Dans l'onglet <strong>« Références activités »</strong>, cliquez sur <strong>« Importer Excel »</strong>.</li>
+      <li>Sélectionnez votre fichier dans l'explorateur. L'import démarre automatiquement.</li>
+      <li>Un message de confirmation indique le nombre de lignes <strong>créées</strong> et de lignes <strong>ignorées</strong> (entité ou titre manquant).</li>
+    </ol>
+    <div class="box box-warn">
+      <div class="box-titre">Doublons</div>
+      L'import crée systématiquement de nouvelles lignes sans vérifier les doublons par titre. Si vous importez deux fois le même fichier, les références seront créées en double. Vérifiez la liste avant de relancer un import.
+    </div>
+
+    <h3>Import Excel — Thèmes et Catégories de risques</h3>
+    <p>Dans l'onglet <strong>« Thèmes de risques »</strong>, le bouton vert <strong>« Importer Excel (Thèmes + Catégories) »</strong> permet de configurer en une seule opération les thèmes et leurs catégories associées.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Colonne attendue dans Excel</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">theme</td><td>Nom du thème de risque (ex. : Gouvernance, Ressources humaines). Une ligne par catégorie — le même thème peut apparaître sur plusieurs lignes.</td></tr>
+          <tr><td class="td-label">categorie</td><td>Nom de la catégorie de risque rattachée au thème de la même ligne (ex. : Planification, Reporting…).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="etapes">
+      <li>Préparez votre fichier Excel avec deux colonnes : <code>theme</code> et <code>categorie</code>, une ligne par catégorie.</li>
+      <li>Dans l'onglet <strong>« Thèmes de risques »</strong>, cliquez sur <strong>« Importer Excel (Thèmes + Catégories) »</strong>.</li>
+      <li>Sélectionnez votre fichier. L'import démarre automatiquement.</li>
+      <li>Un message de confirmation affiche le détail : <em>« Thèmes : X créé(s), Y existant(s) · Catégories : X créée(s), Y mise(s) à jour »</em>.</li>
+    </ol>
+    <div class="box box-info">
+      <div class="box-titre">Comportement de l'import Thèmes / Catégories</div>
+      Les thèmes et catégories existants (même nom) ne sont pas dupliqués. Si une catégorie existe déjà, son thème est mis à jour avec la valeur importée. Si un thème ou une catégorie est nouveau, il est créé. Une ligne sans colonne <em>theme</em> crée une catégorie sans thème associé.
+    </div>
+
+    <h3>Grille de coûts</h3>
+    <p>Accessible depuis <strong>« Finance »</strong> → <strong>« Grille de coûts »</strong> (Administrateur Finance, Administrateur TPM, Chief of party). Permet de consulter, créer, modifier et désactiver les postes de la grille qui alimentent automatiquement les tableaux budgétaires.</p>
+
+    <h3>Gestion du personnel terrain</h3>
+    <p>Accessible depuis <strong>« Administration »</strong> → <strong>« Personnel »</strong> (Administrateur Système, Assistant de Direction, Super Administrateur).</p>
+    <ul class="liste">
+      <li>Ajouter, modifier, désactiver ou supprimer un agent</li>
+      <li>Réordonner la liste</li>
+      <li>Initialiser la liste avec les 30 agents NPSP-CI via le bouton <strong>« Initialiser »</strong> (action unique si la liste est vide)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 13 ════════════ -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <h2>Messages du système et gestion des erreurs</h2>
+  </div>
+  <div class="section-body">
+    <h3>Messages de confirmation (en vert)</h3>
+    <p>Apparaissent brièvement en bas de l'écran pour confirmer qu'une action a réussi.</p>
+    <div class="msg-list">
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Budget sauvegardé / Budget créé</div>Les modifications ont été enregistrées avec succès.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Budget soumis avec succès</div>Le circuit d'approbation est lancé.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">TDR téléversé avec succès</div>Le fichier TDR est bien joint au budget.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Budget transmis au TPM pour vérification</div>La Finance a validé, le budget attend la revue TPM.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Budget approuvé</div>Le Chief of party a approuvé le budget.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Rappel créé / Rappel clôturé / Rappel réouvert</div>Action sur le rappel de justificatifs effectuée.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Pièce approuvée / Pièce rejetée</div>La décision de revue du document est enregistrée.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Mission sauvegardée / Mission soumise</div>La demande de mission est enregistrée ou transmise.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Documents générés — mission en attente DG</div>La DM et l'ODM ont été générés. La mission attend la validation du DG.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Mission validée — en cours</div>La validation DG est enregistrée.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Document signé importé avec succès</div>Le document signé est bien joint à la mission.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Agent ajouté / Agent mis à jour</div>La fiche du personnel terrain est enregistrée.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Paramètre enregistré / Modèle Excel mis à jour</div>La modification de configuration est prise en compte.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Thème ajouté / Thème mis à jour / Thème désactivé</div>L'opération sur le thème de risque est enregistrée dans les paramètres.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Catégorie ajoutée / Catégorie mise à jour</div>La catégorie de risque (et son thème associé) est bien enregistrée.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Import terminé — X créée(s), Y ignorée(s)</div>L'import Excel des références activités est terminé. Les lignes déjà existantes ont été ignorées.</div></div>
+      <div class="msg-item msg-ok"><span class="msg-icon">✅</span><div class="msg-text"><div class="msg-label">Thèmes : X créé(s), Y existant(s) · Catégories : X créée(s), Y existant(s)</div>L'import Excel des thèmes et catégories de risques est terminé. Les entrées déjà présentes n'ont pas été dupliquées.</div></div>
+    </div>
+
+    <h3>Messages d'erreur (en rouge)</h3>
+    <p>S'affichent lorsqu'une action ne peut pas aboutir. Lisez attentivement le message pour comprendre la cause.</p>
+    <div class="msg-list">
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Erreur lors de la soumission</div><strong>Cause possible :</strong> le TDR n'est pas joint, ou un champ obligatoire est manquant.<br><strong>Action :</strong> vérifiez que tous les champs requis sont renseignés et que le TDR est bien téléversé.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Veuillez saisir un motif de rejet</div><strong>Cause :</strong> une tentative de rejet sans motif a été effectuée.<br><strong>Action :</strong> renseignez le motif dans le champ prévu avant de confirmer.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Soumission impossible</div><strong>Cause possible :</strong> un participant est déjà engagé dans une autre mission aux mêmes dates (chevauchement détecté).<br><strong>Action :</strong> vérifiez les dates ou la liste des participants.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Impossible de télécharger le fichier</div><strong>Cause :</strong> le fichier n'est plus disponible ou votre session a expiré.<br><strong>Action :</strong> rafraîchissez la page ou reconnectez-vous.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Aucun modèle disponible. Veuillez d'abord en déposer un.</div><strong>Cause :</strong> l'Administrateur Finance n'a pas encore déposé le modèle Excel de demande de paiement.<br><strong>Action :</strong> contactez l'Administrateur Finance.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Erreur (nom / code déjà existant ?)</div><strong>Cause :</strong> un fonds ou une catégorie avec ce nom ou ce code existe déjà.<br><strong>Action :</strong> utilisez un nom ou code différent.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Fichier Excel requis</div><strong>Cause :</strong> l'import a été lancé sans sélectionner de fichier.<br><strong>Action :</strong> cliquez sur le bouton d'import, sélectionnez un fichier .xlsx ou .xls puis relancez.</div></div>
+      <div class="msg-item msg-err"><span class="msg-icon">❌</span><div class="msg-text"><div class="msg-label">Erreur lors de l'import Excel</div><strong>Cause possible :</strong> le fichier est corrompu, les colonnes sont mal nommées, ou des données obligatoires sont manquantes.<br><strong>Action :</strong> vérifiez que le fichier respecte le format attendu (noms de colonnes exacts, données complètes), puis réessayez.</div></div>
+    </div>
+
+    <h3>Messages d'avertissement (en orange)</h3>
+    <div class="msg-list">
+      <div class="msg-item msg-warn"><span class="msg-icon">⚠️</span><div class="msg-text"><div class="msg-label">Budget rejeté par Finance / Budget rejeté par TPM</div>Le budget est revenu en brouillon. Consultez le motif de rejet et apportez les corrections nécessaires avant de resoumettre.</div></div>
+      <div class="msg-item msg-warn"><span class="msg-icon">⚠️</span><div class="msg-text"><div class="msg-label">Mission renvoyée en brouillon</div>La mission a été rejetée par le TPM et revient en brouillon pour correction.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 14 ════════════ -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <h2>Bonnes pratiques d'utilisation</h2>
+  </div>
+  <div class="section-body">
+    <h3>Recommandations générales</h3>
+    <ul class="liste">
+      <li><strong>Enregistrez régulièrement</strong> votre travail en cliquant sur « Enregistrer » pendant la saisie d'un budget ou d'une mission. Le système ne sauvegarde pas automatiquement.</li>
+      <li><strong>Ne laissez pas une section de l'Outil Intégré verrouillée sans la modifier.</strong> Le verrou expire après 15 minutes et bloque les autres utilisateurs de votre entité.</li>
+      <li><strong>Vérifiez votre budget avant de le soumettre.</strong> Une fois soumis, il ne peut plus être modifié jusqu'à ce qu'il soit rejeté ou approuvé.</li>
+      <li><strong>Joignez le TDR avant de soumettre un budget.</strong> C'est une condition obligatoire : sans TDR, la soumission est bloquée.</li>
+      <li><strong>Respectez les formats de fichiers acceptés</strong> pour éviter les erreurs de téléversement (PDF, Word, Excel, image, ZIP selon le module).</li>
+      <li><strong>Consultez vos notifications régulièrement</strong> pour ne manquer aucune étape du circuit d'approbation.</li>
+      <li><strong>Déconnectez-vous</strong> de la plateforme lorsque vous quittez votre poste de travail, surtout sur un ordinateur partagé.</li>
+    </ul>
+
+    <h3>Erreurs fréquentes à éviter</h3>
+    <ul class="liste">
+      <li>Soumettre un budget sans vérifier les calculs des lignes personnalisées</li>
+      <li>Oublier de libérer manuellement le verrou d'une section de l'Outil Intégré (il expire, mais cela bloque temporairement vos collègues)</li>
+      <li>Téléverser un TDR non finalisé — il remplace le précédent sans confirmation</li>
+      <li>Créer une demande de mission sans vérifier les disponibilités des participants (le système détectera le chevauchement et bloquera la soumission)</li>
+      <li>Utiliser un autre format que Excel (.xlsx ou .xls) pour les demandes de paiement</li>
+    </ul>
+
+    <h3>Conseils pour les Administrateurs</h3>
+    <ul class="liste">
+      <li>Créez la semaine de l'Outil Intégré le vendredi après-midi ou le lundi matin pour garantir que les entités reçoivent la notification à temps</li>
+      <li>Désignez toujours un responsable d'entité pour chaque entité — cela permet un suivi plus clair</li>
+      <li>Vérifiez que la grille de coûts est à jour avant le début de chaque exercice fiscal</li>
+      <li>Mettez à jour le suffixe de l'année fiscale dans les Paramètres au début de chaque nouvelle année</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ SECTION 15 ════════════ -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <h2>Limitations connues</h2>
+  </div>
+  <div class="section-body">
+    <h3>Contraintes d'usage</h3>
+    <ul class="liste">
+      <li><strong>Taille des fichiers :</strong> les pièces justificatives sont limitées à 10 Mo par fichier ; les documents signés de mission sont limités à 20 Mo. Compressez ou découpez vos fichiers si nécessaire.</li>
+      <li><strong>Formats de fichiers :</strong> seuls les formats précisés dans chaque module sont acceptés. Les autres formats sont refusés par le système.</li>
+      <li><strong>Un seul TDR par budget :</strong> l'upload d'un nouveau TDR remplace l'ancien sans possibilité de conservation de l'historique des versions.</li>
+      <li><strong>Un seul document signé par mission :</strong> le rechargement d'un document signé remplace le précédent.</li>
+      <li><strong>Entités fixes :</strong> la liste des 8 entités du projet est fixe et ne peut pas être modifiée depuis l'interface. Tout ajout d'entité nécessite l'intervention de l'équipe technique.</li>
+      <li><strong>Type de budget non modifiable :</strong> une fois le type de budget sélectionné à la création, il ne peut pas être changé.</li>
+      <li><strong>Rejet COP définitif :</strong> un budget rejeté par le Chief of party ne peut pas être réactivé. Un nouveau budget doit être créé.</li>
+      <li><strong>Suppression d'un agent personnel :</strong> la suppression définitive d'un agent est réservée aux Administrateurs Système et Super Administrateurs. La désactivation (rendre inactif) est disponible pour l'Assistant de Direction.</li>
+      <li><strong>Initialisation du personnel :</strong> le bouton « Initialiser » pour charger les 30 agents NPSP-CI n'est actif que si la liste est vide. Il ne peut pas être utilisé pour réinitialiser une liste existante.</li>
+    </ul>
+
+    <h3>Comportements à connaître</h3>
+    <ul class="liste">
+      <li>La session expire automatiquement après 15 minutes d'inactivité. Les données non sauvegardées peuvent être perdues. Enregistrez régulièrement.</li>
+      <li>Le numéro de budget (ex. : A001-FY26) est attribué dès la création du budget, pas à la soumission.</li>
+      <li>La clôture d'un rappel n'est possible que si tous les postes requis sont couverts par au moins une pièce approuvée. Si ce n'est pas le cas, le bouton « Clôturer » reste inactif.</li>
+      <li>Les missions « En cours » dont la date de retour est dépassée passent automatiquement en « Terminée » chaque matin à 06h00. Cette transition est automatique et irréversible.</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  <strong>LHSPLA Outil Intégré Web — Manuel Utilisateur Officiel — Version 2.1</strong><br>
+  Édité le 13 mai 2026 · Document conforme au fonctionnement réel de la plateforme · Pour diffusion officielle<br>
+  NPSP-CI · Nouvelle Pharmacie de la Santé Publique de Côte d'Ivoire · Projet LHSPLA
+</div>
+
+</body>
+</html>
